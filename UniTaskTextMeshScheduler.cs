@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using TMPro;
@@ -73,14 +72,16 @@ public static class UniTaskTMPTextExtensions
 				if (textMeshUpdates.Count > 0)
 				{
 					//we get the first key, update it, and remove it from the list
-					var _curTextMesh = textMeshUpdates.Keys.First();
+					var _enum = textMeshUpdates.GetEnumerator();
+					_enum.MoveNext();
+					var _key = _enum.Current.Key;
 					//we get the new text
-					var _newText = textMeshUpdates[_curTextMesh];
+					var _newText = _enum.Current.Value;
 
-					if (_curTextMesh &&
-					    _curTextMesh.text != _newText) { _curTextMesh.SetText(_newText); }
+					if (_key &&
+					    _key.text != _newText) { _key.SetText(_newText); }
 
-					textMeshUpdates.Remove(_curTextMesh);
+					textMeshUpdates.Remove(_key);
 				}
 				await UniTask.Delay(updateDelay, cancellationToken: gameStoppedCts.Token);
 			}
